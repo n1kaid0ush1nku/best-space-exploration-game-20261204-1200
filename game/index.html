@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Halcyon Survey — a space exploration game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="The Halcyon Survey: pilot a survey ship between planets, scan worlds, harvest resources and return home"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="brand">SS PEREGRINE &middot; HALCYON REACH</div>
+      <div class="meters">
+        <div class="meter"><span class="label">FUEL</span><div class="bar"><div id="fuelFill" class="fill fuel"></div></div><span id="fuelNum" class="num">100</span></div>
+        <div class="meter"><span class="label">HULL</span><div class="bar"><div id="hullFill" class="fill hull"></div></div><span id="hullNum" class="num">100</span></div>
+        <div class="meter"><span class="label">ORE</span><span id="oreNum" class="num">0</span></div>
+        <div class="meter"><span class="label">CREDITS</span><span id="creditsNum" class="num">0</span></div>
+        <div class="meter"><span class="label">SURVEY DATA</span><span id="dataNum" class="num">0 / 120</span></div>
+        <div class="meter"><span class="label">TIME</span><span id="clockNum" class="num">T+00:00</span></div>
+      </div>
+    </div>
+
+    <div id="objective"><span id="objectiveText">Survey the Reach: scan worlds and anomalies until your survey data reaches 120, then dock at Halcyon Gate.</span></div>
+
+    <div id="logPanel">
+      <div class="panelTitle">SHIP'S LOG</div>
+      <ul id="logList"></ul>
+    </div>
+
+    <div id="actionBar">
+      <button id="scanBtn" type="button">SCAN <span class="key">[E]</span></button>
+      <button id="harvestBtn" type="button">HARVEST <span class="key">[F]</span></button>
+      <button id="muteBtn" type="button">SOUND <span class="key">[M]</span></button>
+      <span id="hint">W thrust &middot; A/D steer &middot; S brake &middot; click map to set a course &middot; P pause</span>
+    </div>
+
+    <canvas id="minimap" width="220" height="160" aria-label="Minimap of the Halcyon Reach"></canvas>
+    <div id="scanToast" class="hidden"></div>
+  </div>
+
+  <div id="titleScreen" class="overlay">
+    <div class="panel">
+      <h1>THE HALCYON<br>SURVEY</h1>
+      <p class="subtitle">Survey ship <b>SS Peregrine</b> &middot; the Halcyon Reach &middot; six worlds, three anomalies, one tank of fuel at a time.</p>
+      <p class="brief">Pilot between planets. <b>Scan</b> worlds to reveal what they hide. <b>Harvest</b> ore from the worlds you have scanned. <b>Dock</b> at Halcyon Gate to sell ore and refuel. Reach <b>120 survey data</b> and come home to complete the mission. Mind your fuel &mdash; a stranded surveyor surveys nothing.</p>
+      <button id="startBtn" type="button">BEGIN SURVEY</button>
+      <p class="controls">W / &uarr; thrust &nbsp;&middot;&nbsp; A D / &larr; &rarr; steer &nbsp;&middot;&nbsp; S brake &nbsp;&middot;&nbsp; E scan &nbsp;&middot;&nbsp; F harvest &nbsp;&middot;&nbsp; click to plot a course &nbsp;&middot;&nbsp; P pause</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="endTitle">MISSION COMPLETE</h1>
+      <p id="endText" class="brief"></p>
+      <div id="endStats" class="stats"></div>
+      <button id="againBtn" type="button">FLY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="panel"><h1>PAUSED</h1><p class="brief">Press P or click Resume to keep flying.</p><button id="resumeBtn" type="button">RESUME</button></div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
