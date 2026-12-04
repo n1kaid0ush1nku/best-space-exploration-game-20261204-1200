@@ -1,7 +1,10 @@
 # The Halcyon Survey
 
-A complete 2D space exploration game, played in desktop Chrome from static
-files — no build step, no network requests, no libraries.
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/n1kaid0ush1nku/best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/n1kaid0ush1nku/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
+Entered in [Make the best space exploration game](https://make.fun/bounty/best-space-exploration-game-20261204-1200) on [make.fun](https://make.fun/) — a complete 2D space exploration game, played in desktop Chrome from static files — no build step, no network requests, no libraries.
 
 You are the survey ship **SS Peregrine** in the Halcyon Reach: six planets
 orbit a single star, three anomalies drift between them, and an asteroid belt
